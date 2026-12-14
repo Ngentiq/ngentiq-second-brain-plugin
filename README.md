@@ -27,7 +27,7 @@ Say the words in the second column, or your own words that mean the same.
 
 | Skill | What you say | What it does |
 |---|---|---|
-| `nq-sb-setup` | "Set up my second brain" | Asks which Store and which folder to use, your name, your time zone and your first Areas, and writes the settings. Run again, it adds an Area or changes the time zone. |
+| `nq-sb-setup` | "Set up my second brain" | Asks which Store and which folder to use, your name, your time zone and your first Areas, and writes the settings. It reads the date and time in your time zone and asks you to confirm they match your clock before it writes anything. Run again, it adds an Area or changes the time zone. |
 | `nq-sb-capture` | "Capture this" and then the text | Saves your whole message as an Entry, adds the Items, Decisions and Appointments the text supports, and records a Clarifying question for anything the text does not say. Each answer you give is recorded in the Entry, and the result is written there once nothing is open. |
 | `nq-sb-clarify` | "What questions are waiting for me?" | Finishes any Entry a capture left unorganized, then asks the open Clarifying questions one at a time, applies your answers and records each one in its Entry. |
 | `nq-sb-due` | "What is due?" or "What is on my agenda today?" | Shows in the conversation the day's Appointments, what is overdue, what is due today and which Items need a date. When you ask, it closes an Item, sets a date or changes an owner, and cancels or moves an Appointment. |
@@ -83,7 +83,7 @@ A plugin you add in Claude Desktop is saved to your Claude account, so Claude Co
 
 ## First use
 
-Say "set up my second brain". This runs `nq-sb-setup`. It asks which Store you want, then your name, your time zone and your first Areas, and ends by offering your first capture.
+Say "set up my second brain". This runs `nq-sb-setup`. It asks which Store you want, then your name, your time zone and your first Areas, and ends by offering your first capture. After your time zone it shows you the date and time it reads in that zone and asks whether they match your clock. It writes nothing until you confirm.
 
 For a folder Store, setup asks you to open or connect the folder that holds your notes when the conversation has none. If that folder already holds notes, the plugin creates a folder of its own inside it and leaves your other notes unread and untouched. Setup offers the name `Second Brain` for it.
 
@@ -140,4 +140,4 @@ Open an issue in this repository's GitHub issues: https://github.com/Ngentiq/nge
 
 ## License
 
-Every file in this repository is under the Apache License 2.0, whatever the notice line in the file says. The full text is in `LICENSE`, and `NOTICE` names Ngentiq LLC as the copyright holder. The ngentiq names are trademarks of Ngentiq LLC, and the license gives no right to use them. The other authors' material this repository holds is listed in `THIRD-PARTY-NOTICES.md`. The changes in each version are in `CHANGELOG.md`.
+Every file in this repository is under the Apache License 2.0, whatever the notice line in the file says. The full text is in `LICENSE`, and `NOTICE` names Ngentiq LLC as the copyright holder. The folder of the installed plugin holds `LICENSE` and `NOTICE` too. The ngentiq names are trademarks of Ngentiq LLC, and the license gives no right to use them. The other authors' material this repository holds is listed in `THIRD-PARTY-NOTICES.md`. The changes in each version are in `CHANGELOG.md`.
