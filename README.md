@@ -64,6 +64,8 @@ On Claude Code 2.1.275 or later, one command in a session does both:
 /plugin install ngentiq-second-brain --marketplace Ngentiq/ngentiq-second-brain-plugin
 ```
 
+Before Claude Code 2.1.339 the second step asks where to install the plugin. Choose the scope you want.
+
 When the install ends, start a new session or run `/reload-plugins`. Type `/` and look for `/ngentiq-second-brain:nq-sb-setup`, or run `claude plugin list` in a shell to see the plugin and its version.
 
 ## Install in Claude Desktop
@@ -77,7 +79,7 @@ The names of the menus may differ in your version of the app.
 
 Claude's own page on plugins covers the same steps: https://claude.com/docs/plugins/overview
 
-A plugin you add in Claude Desktop is saved to your Claude account, so Claude Code can load it too the next time you start a session signed in to that account.
+A plugin you add in Claude Desktop is saved to your Claude account, so Claude Code 2.1.273 or later can load it too the next time you start a session signed in to that account.
 
 ## First use
 
@@ -91,7 +93,7 @@ Obsidian is optional. The notes are plain Markdown files, and Obsidian can open 
 
 A second brain keeps its notes in one Store. To keep them in the ngentiq hive:
 
-1. Connect your hive to your Claude client as an MCP connector. Whoever runs your hive gives you its address. The plugin and this repository name no hive address. Claude's connector documentation covers adding a connector: https://claude.com/docs/connectors/getting-started
+1. Connect your hive to your Claude client as an MCP connector. Whoever runs your hive gives you its address. The plugin and this repository name no hive address. A hive is not in Claude's connector directory, so you add it by its address. Claude's page on that covers each client: https://claude.com/docs/connectors/custom/add-unlisted
 2. Start a new conversation and say "set up my second brain". When setup asks which Store, choose the ngentiq hive.
 
 The hive knows who you are from your sign-in, and the plugin asks it. Setup saves your settings as a note in the hive under your Member id, so the conversation needs no folder. Every client you sign in from finds the same settings, and you run setup once. The hive must offer its `who_am_i` tool. A hive without it cannot hold a second brain, and a skill says so and stops.
