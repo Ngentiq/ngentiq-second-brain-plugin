@@ -106,7 +106,6 @@ These points differ from a folder Store:
 - An Entry in the hive has no seal, so a later change to its text cannot be detected. A folder Store seals each Entry.
 - The hive holds one note under a title across the whole hive, whoever wrote it.
 - The hive may hold notes that the plugin did not write. The plugin never changes a note without its own `id` Property.
-- Claude Desktop with a hive Store, and several people on one hive, have not been tested yet.
 
 ## Where your notes are kept
 
