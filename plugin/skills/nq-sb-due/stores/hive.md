@@ -4,7 +4,7 @@
 
 How each operation of the second brain is done when the notes are kept in the ngentiq hive. A skill says what to do in the product's terms, and this file says how.
 
-The hive is a shared knowledge base. The session reaches it through the tools of the hive's MCP service, and through nothing else. Other people and agents may read and write the same notes, so never assume a note is as you last wrote it.
+The hive is a shared knowledge system. The session reaches it through the tools of the hive's MCP service, and through nothing else. Other people and agents may read and write the same notes, so never assume a note is as you last wrote it.
 
 ## Before anything else
 
@@ -29,7 +29,7 @@ The hive knows who is signed in. Every person who reaches it is a Member with an
 
 Each Member has their own settings, as one note in the hive with the `type` `settings`. Its title is `nq-second-brain`, one space, and the Member's id. Where a skill or a rule says "the settings file", on this Store it means the settings note of the Member who is signed in.
 
-- **Ask who is signed in.** Call `who_am_i` once in a conversation, before any other step. It takes no argument and gives `memberId` and `displayName`. Keep both for the rest of the conversation. If the session has no `who_am_i` tool, the hive is from before that tool. Tell the person that their hive needs an update before it can hold a second brain, and stop. If the hive refuses the call with the code `permission-denied`, the person is signed in and holds no Role in this Hive. Tell them so, and that an administrator of their hive gives the Role. Then stop. Offer no setup and write nothing.
+- **Ask who is signed in.** Call `who_am_i` once in a conversation, before any other step. With no argument it gives `memberId`, `displayName` and `utcNow`. When reading the clock, pass `timeZone` to get `localTime` in that zone, as `rules/read-time.md` says. Keep `memberId` and `displayName` for the rest of the conversation. If the session has no `who_am_i` tool, the hive is from before that tool. Tell the person that their hive needs an update before it can hold a second brain, and stop. If the hive refuses the call with the code `permission-denied`, the person is signed in and holds no Role in this Hive. Tell them so, and that an administrator of their hive gives the Role. Then stop. Offer no setup and write nothing.
 - **Find them.** Call `read_note` with the title made from the `memberId`, and `allowMissing` set to true. The note counts as the settings only when its Properties hold `product: nq-second-brain`. A result whose `exists` is false, or with the code `note-not-found`, means this Member has no second brain in this hive yet.
 - **Change them.** Follow "Change a thing" below, and change only the line the step names.
 - **Another Member's settings.** The hive may hold the settings notes of other Members. Never use one as this person's, and never change one.
@@ -210,7 +210,7 @@ A link holds a name and no id. To find things by a Property that holds a link, s
 
 ## The operations
 
-Every operation is a call to one of the hive's tools. No operation uses the shell, except where it reads the clock or works with dates as `rules/read-time.md` says.
+Every operation is a call to one of the hive's tools, including reading the clock through `who_am_i` as `rules/read-time.md` says. No operation needs a shell. When a client has a shell, section 4 of `rules/read-time.md` uses `awk` to work with dates. Without a shell, that rule works dates out by hand and asks the person to confirm.
 
 ### Add a thing
 

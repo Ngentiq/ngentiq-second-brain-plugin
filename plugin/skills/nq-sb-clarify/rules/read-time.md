@@ -4,9 +4,13 @@
 
 You do not know the current date or time. Never take either from memory, from the conversation or from a guess. Read the clock each time a step needs the time.
 
-## 1. Ask the shell
+## 1. Read the clock
 
-Take the time zone from the `time-zone` Property of the settings file. During setup, before a settings file exists, use the zone the person just gave. Run this with your shell tool, with the zone in place of `<zone>`:
+Take the time zone from the `time-zone` Property of the settings file. During setup, before a settings file exists, use the zone the person just gave.
+
+**On a hive Store.** Call the hive's `who_am_i` tool with `timeZone` set to `<zone>`. Read `localTime` from the result, which has the form `2026-12-02T03:18:34-05:00`. No shell tool is needed. If the hive is an older version whose `who_am_i` returns no `localTime`, fall back to the shell command below. If neither `localTime` nor a shell is available, stop and tell the person that you cannot read the clock.
+
+**On a folder Store, or as fallback on an older hive.** Run this with your shell tool, with the zone in place of `<zone>`:
 
 ```
 TZ="<zone>" date "+%Y-%m-%dT%H:%M:%S%z"
@@ -16,11 +20,11 @@ Some clients have more than one shell. Any of them will do for the time.
 
 ## 2. Check the answer
 
-The output looks like `2026-12-02T03:18:34-0500`. Stop and tell the person what you saw when any of these holds:
+The hive's `localTime` looks like `2026-12-02T03:18:34-05:00`, and the shell output looks like `2026-12-02T03:18:34-0500`. Stop and tell the person what you saw when any of these holds:
 
-- The zone is missing or empty. Without a zone the shell answers in its own zone, which may be a different day.
-- The command failed or printed nothing.
-- The offset is `+0000` and the zone is not one that is on UTC at this date. That means the shell does not know the zone.
+- The zone is missing or empty. Without a zone a shell answers in its own zone, which may be a different day.
+- `who_am_i` refused the zone, or the shell command failed or printed nothing.
+- The offset is `+00:00` or `+0000` and the zone is not one that is on UTC at this date. That means the clock does not know the zone.
 - The date is years away from any date the conversation gives.
 
 Do not go on to write a note with a time you could not read.
