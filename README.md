@@ -8,7 +8,7 @@ This repository is a Claude plugin marketplace with one plugin, `ngentiq-second-
 
 ## What it keeps
 
-Your notes live in a Store. A Store is a folder of Markdown files on your machine, which Obsidian can open, or the ngentiq hive, a shared knowledge base that Claude reaches through its MCP service. You choose one when you run setup.
+Your notes live in a Store. A Store is a folder of Markdown files on your machine, which Obsidian can open, or the ngentiq hive, a shared knowledge system that Claude reaches through its MCP service. You choose one when you run setup.
 
 The notes have a few kinds:
 
@@ -116,7 +116,7 @@ What you capture is sent to the model provider to be processed, under your own C
 ## What is supported
 
 - Claude Code works on a folder directly, or on a hive.
-- Claude Desktop is supported as a conversation that has the notes folder connected. That covers a Cowork task, and the conversation in which chat and Cowork are one. A plain chat on an account where chat and Cowork are still separate cannot reach a folder on your machine and is not supported.
+- In Claude Desktop, a hive Store needs only the hive MCP connector and no folder connected, so it works in a plain chat conversation as well as a Cowork task. A folder Store needs a conversation that has the notes folder connected, which covers a Cowork task and the conversation in which chat and Cowork are one. A plain chat on an account where chat and Cowork are still separate cannot reach a folder on your machine and does not support a folder Store.
 - Claude Code loads a `CLAUDE.md` from the notes folder and from every folder above it. In a test, a rule in such a file added a line to every note the plugin wrote. The skills are told to leave such additions out, and a folder with no `CLAUDE.md` above it avoids the question.
 
 ## Updating
