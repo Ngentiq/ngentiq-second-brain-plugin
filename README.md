@@ -2,13 +2,28 @@
 
 # ngentiq second brain
 
-The ngentiq second brain is a plugin for Claude. It gives a person or a team one place to capture what they need to remember, sort it and turn it into action. You talk to Claude in plain language, and the plugin's skills write your notes.
+The ngentiq second brain turns what you tell your AI assistant into notes, decisions and tasks. Keep them in a local Markdown folder or share them with your team in the ngentiq hive.
+
+[Choose your client and install the second brain](https://ngentiq.com/products/second-brain#install)
+
+## Supported clients
+
+| Client | How to get started | What you need |
+|---|---|---|
+| Claude Code | [Add the marketplace](#install-in-claude-code) | Git |
+| Claude Desktop | [Add the plugin](#install-in-claude-desktop) | A connected folder for local notes or a hive connector |
+| Antigravity | [Register the plugin](#install-in-antigravity-codex-or-grok-build) | Git and Node.js |
+| Codex | [Install the skills](#install-in-antigravity-codex-or-grok-build) | Git and Node.js |
+| Grok Build (Cursor) | [Install the Cursor skills](#install-in-antigravity-codex-or-grok-build) | Git and Node.js |
+| Grok Bot | [Connect through MCP](#using-the-ngentiq-hive-as-the-store) | Access to the ngentiq hive |
+
+The first five clients run the skills. Grok Bot connects through MCP and has no installer command.
 
 This repository is a Claude plugin marketplace with one plugin, `ngentiq-second-brain`. It is open source under the Apache License 2.0.
 
 ## What it keeps
 
-Your notes live in a Store. A Store is a folder of Markdown files on your machine, which Obsidian can open, or the ngentiq hive, a shared knowledge system that Claude reaches through its MCP service. You choose one when you run setup.
+Your notes live in a Store. A Store is a folder of Markdown files on your machine, which Obsidian can open, or the ngentiq hive, a shared knowledge system that your assistant reaches through MCP. You choose one when you run setup.
 
 The notes have a few kinds:
 
@@ -81,20 +96,41 @@ Claude's own page on plugins covers the same steps: https://claude.com/docs/plug
 
 A plugin you add in Claude Desktop is saved to your Claude account, so Claude Code 2.1.273 or later can load it too the next time you start a session signed in to that account.
 
-## Install in Antigravity, Codex, and Grok Build (Cursor)
+## Install in Antigravity, Codex or Grok Build
 
-Clone this repository once, then run `install.mjs` from your workspace folder (or add `--global` for your whole account):
+Run the following command once in your workspace. Keep the clone in place. Then run the command for your client in the same workspace. Add `--global` to install for your whole account.
 
 ```bash
 git clone https://github.com/Ngentiq/ngentiq-second-brain-plugin.git
+```
+
+### Install in Antigravity
+
+Register the plugin with Antigravity.
+
+```bash
 node ngentiq-second-brain-plugin/install.mjs antigravity
 ```
 
-Replace `antigravity` with `codex` for Codex or `grok` for Grok Build (Cursor). The script registers the plugin or links all seven `nq-sb-*` skills into the client's skills folder.
+### Install in Codex
+
+Install the seven skills in `.agents/skills/` for this workspace.
+
+```bash
+node ngentiq-second-brain-plugin/install.mjs codex
+```
+
+### Install in Grok Build (Cursor)
+
+Install the seven skills in `.cursor/skills/` for this workspace.
+
+```bash
+node ngentiq-second-brain-plugin/install.mjs grok
+```
 
 ## First use
 
-Say "set up my second brain". This runs `nq-sb-setup`. It asks which Store you want, then your name, your time zone and your first Areas, and ends by offering your first capture. After your time zone it shows you the date and time it reads in that zone and asks whether they match your clock. It writes nothing until you confirm.
+In a client with the skills installed, say "set up my second brain". This runs `nq-sb-setup`. It asks which Store you want, then your name, your time zone and your first Areas, and ends by offering your first capture. After your time zone it shows you the date and time it reads in that zone and asks whether they match your clock. It writes nothing until you confirm.
 
 For a folder Store, setup asks you to open or connect the folder that holds your notes when the conversation has none. If that folder already holds notes, the plugin creates a folder of its own inside it and leaves your other notes unread and untouched. Setup offers the name `Second Brain` for it.
 
@@ -104,8 +140,8 @@ Obsidian is optional. The notes are plain Markdown files, and Obsidian can open 
 
 A second brain keeps its notes in one Store. To keep them in the ngentiq hive:
 
-1. Connect your hive to your Claude client as an MCP connector. Whoever runs your hive gives you its address. The plugin and this repository name no hive address. A hive is not in Claude's connector directory, so you add it by its address. Claude's page on that covers each client: https://claude.com/docs/connectors/custom/add-unlisted
-2. Start a new conversation and say "set up my second brain". When setup asks which Store, choose the ngentiq hive.
+1. Add the hive to your AI client as an MCP connector. Whoever runs your hive gives you its address. The plugin and this repository name no hive address. For Claude, follow the [custom connector instructions](https://claude.com/docs/connectors/custom/add-unlisted).
+2. In a client with the skills installed, start a new conversation and say "set up my second brain". When setup asks which Store, choose the ngentiq hive.
 
 The hive knows who you are from your sign-in, and the plugin asks it. Setup saves your settings as a note in the hive under your Member id, so the conversation needs no folder. Every client you sign in from finds the same settings, and you run setup once. The hive must offer its `who_am_i` tool. A hive without it cannot hold a second brain, and a skill says so and stops.
 
@@ -122,15 +158,17 @@ These points differ from a folder Store:
 
 In a folder Store, your notes are files in the folder you chose. In the hive Store, they are notes in the hive you connected, and anyone who can reach that hive can read and change them.
 
-What you capture is sent to the model provider to be processed, under your own Claude plan and its terms.
+Your model provider processes what you capture under the terms of your plan.
 
-## What is supported
+## Using local folders and the hive in Claude
 
 - Claude Code works on a folder directly, or on a hive.
 - In Claude Desktop, a hive Store needs only the hive MCP connector and no folder connected, so it works in a plain chat conversation as well as a Cowork task. A folder Store needs a conversation that has the notes folder connected, which covers a Cowork task and the conversation in which chat and Cowork are one. A plain chat on an account where chat and Cowork are still separate cannot reach a folder on your machine and does not support a folder Store.
 - Claude Code loads a `CLAUDE.md` from the notes folder and from every folder above it. In a test, a rule in such a file added a line to every note the plugin wrote. The skills are told to leave such additions out, and a folder with no `CLAUDE.md` above it avoids the question.
 
 ## Updating
+
+For Antigravity, Codex and Grok Build, pull the latest changes in the clone. Run your client's installer again in the original workspace with the same scope.
 
 In Claude Code, auto-update is off by default for a marketplace you add yourself. Update by hand:
 
