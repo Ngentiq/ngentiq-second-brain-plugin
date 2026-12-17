@@ -1,0 +1,9 @@
+{
+  "name": "ngentiq-second-brain",
+  "version": "0.1.1",
+  "description": "Skills that capture what you need to remember, sort it and turn it into action, in your own notes.",
+  "author": {
+    "name": "ngentiq"
+  },
+  "skills": "./skills/"
+}

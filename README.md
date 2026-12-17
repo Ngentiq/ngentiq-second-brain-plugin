@@ -81,6 +81,17 @@ Claude's own page on plugins covers the same steps: https://claude.com/docs/plug
 
 A plugin you add in Claude Desktop is saved to your Claude account, so Claude Code 2.1.273 or later can load it too the next time you start a session signed in to that account.
 
+## Install in Antigravity, Codex, and Grok Build (Cursor)
+
+Clone this repository once, then run `install.mjs` from your workspace folder (or add `--global` for your whole account):
+
+```bash
+git clone https://github.com/Ngentiq/ngentiq-second-brain-plugin.git
+node ngentiq-second-brain-plugin/install.mjs antigravity
+```
+
+Replace `antigravity` with `codex` for Codex or `grok` for Grok Build (Cursor). The script registers the plugin or links all seven `nq-sb-*` skills into the client's skills folder.
+
 ## First use
 
 Say "set up my second brain". This runs `nq-sb-setup`. It asks which Store you want, then your name, your time zone and your first Areas, and ends by offering your first capture. After your time zone it shows you the date and time it reads in that zone and asks whether they match your clock. It writes nothing until you confirm.
