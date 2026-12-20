@@ -44,7 +44,7 @@ Say the words in the second column, or your own words that mean the same.
 
 | Skill | What you say | What it does |
 |---|---|---|
-| `nq-sb-setup` | "Set up my second brain" | Settles where your notes live, your name and your time zone, and writes the settings. It offers a short interview about what you look after, proposes Areas from your answers and adds the ones you approve. It ends by guiding your first capture. Run again, it adds an Area, offers the interview or changes the time zone. |
+| `nq-sb-setup` | "Set up my second brain" | Settles where your notes live, your name and your time zone, and writes the settings. Then it onboards you by example: it takes one real thing on your mind, keeps it, asks about what it leaves open, sorts it into an Area you approve and shows the links, and does this once more. Run again, it adds an Area, runs the onboarding or changes the time zone. |
 | `nq-sb-capture` | "Capture this" and then the text | Saves your whole message as an Entry, adds the Items, Decisions and Appointments the text supports, and records a Clarifying question for anything the text does not say. Each answer you give is recorded in the Entry, and the result is written there once nothing is open. |
 | `nq-sb-clarify` | "What questions are waiting for me?" | Finishes any Entry a capture left unorganized, then asks the open Clarifying questions one at a time, applies your answers and records each one in its Entry. |
 | `nq-sb-due` | "What is due?" or "What is on my agenda today?" | Shows in the conversation the day's Appointments, what is overdue, what is due today and which Items need a date. When you ask, it closes an Item, sets a date or changes an owner, and cancels or moves an Appointment. |
@@ -144,7 +144,7 @@ The guide tells it to save the seven skills with their companion files, to load 
 
 Say "set up my second brain". This runs `nq-sb-setup`. It finds where your notes can live, and asks only when both a folder and a hive are connected. Then it asks your name, or takes it from your sign-in to the hive, and asks which city you are in. It proposes the time zone, shows you the date and time there and asks whether they match your clock. It writes nothing until you confirm.
 
-Next it offers a short interview about who you are and what you look after, which you can skip. It keeps each answer in your exact words, and proposes Areas from them. An Area is added only when you approve it. Setup ends with one first capture: you tell it one thing on your mind, it keeps your words, asks about what they leave open and links the result to the people and the Areas it belongs to.
+Setup ends with your onboarding, which shows how the second brain works with something real of yours. You tell it one thing on your mind. It keeps your words as an Entry, asks about what they leave open, asks which part of your life the thing belongs to and adds that as an Area when you approve it, then shows the links to the people, the dates and the Area. After each part it says what it did and that it always does it. It does this once more, shorter, and tells you how to go on. You can skip the onboarding or stop it, and run it later.
 
 For a folder Store, setup asks you to open or connect the folder that holds your notes when the conversation has none. If that folder already holds notes, the plugin creates a folder of its own inside it and leaves your other notes unread and untouched. Setup offers the name `Second Brain` for it.
 

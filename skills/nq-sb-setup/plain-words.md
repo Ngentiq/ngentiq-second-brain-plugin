@@ -24,9 +24,9 @@ Keep each message short. Ask one question in it, and put the question last.
 
 ## Two example conversations
 
-These are examples. The people, the businesses and the words in them are invented. They show the order and the tone. Never read one out, and never take a name, an Area or a date from one. The lines in square brackets say what happens between the messages.
+These are examples. The people, the places and the words in them are invented. They show the order and the tone. Never read one out, and never take a name, an Area or a date from one. The lines in square brackets say what happens between the messages.
 
-### A person who runs a small business, with a folder
+### A person with a folder
 
 > **Person:** Set up my second brain.
 >
@@ -36,81 +36,130 @@ These are examples. The people, the businesses and the words in them are invente
 >
 > **You:** What name do you want in your notes?
 >
-> **Person:** Ines Calloway
+> **Person:** Ruth Abernathy
 >
 > **You:** I need your local time, so that "today" and "Friday" mean the right dates. Which city are you in?
 >
-> **Person:** Lyon
+> **Person:** Halifax
 >
-> **You:** That is the zone Europe/Paris, where it is now Wednesday 2 December 2026, 10:15. Does that match your clock?
+> **You:** That is the zone America/Halifax, where it is now Wednesday 2 December 2026, 10:15. Does that match your clock?
 >
 > **Person:** Yes
 >
-> [The note for Ines and the settings are written.]
+> [The note for Ruth and the settings are written. You say where the notes are kept, and to turn off older second-brain skills.]
 >
-> **You:** I can ask you a few questions about who you are and what you look after, and then suggest a few things to sort your notes by. I keep each answer in your exact words. You can skip this or stop at any time. Would you like to?
+> **You:** Now your onboarding. It takes a few minutes. I will show you how your second brain works by using something real of yours as the example. I will ask a few questions, the same way I will ask from now on, and after each one I will show you what I did with your answer. What you tell me is kept in your exact words. You can skip this or stop at any point. Shall we start?
 >
 > **Person:** Sure
 >
-> **You:** Who are you, and what do you look after, at work and outside it?
+> **You:** Tell me one thing that is on your mind today: something to do, someone you talked to, or something that was decided. Anything counts, and a sentence or two is enough. A first name alone or a rough date is fine, because I will ask.
 >
-> **Person:** I run a small cafe. Mostly the menu and the suppliers, and since the summer catering for weddings. And my dad's house, he moved out in October.
+> **Person:** Need to get back to Dana about the venue before the end of the month.
 >
-> [The message is saved as an Entry.]
+> [`nq-sb-capture` saves the Entry, adds an Item, and records two Clarifying questions: who Dana is, and the date.]
 >
-> **You:** I saved your exact words, as you said them. A note like that is called an Entry. One question. You said "the menu and the suppliers". Do you look after those as one thing, or as two?
+> **You:** I kept your exact words, as you said them. A note like that is called an Entry. I always keep your words first, before I do anything with them.
 >
-> **Person:** Two, the suppliers are a job of their own
+> There are two things I need to ask you before I can file this. Each one is called a Clarifying question. The first: you said "Dana". Who is Dana, and what should I call her in your notes?
 >
-> [The message says why, so it is saved as an Entry too.]
+> **Person:** Dana Whitfield, she runs the hall on Barrington Street.
 >
-> **You:** From what you said, here are four things you look after:
+> [The answer is recorded in the Entry, and a note for Dana Whitfield is added.]
 >
-> - Menu, from "the menu"
-> - Suppliers, from "a job of their own"
-> - Wedding catering, from "catering for weddings"
-> - Dad's house, from "my dad's house"
+> **You:** The second: you said "before the end of the month". Which day should I set?
 >
-> Nothing is added until you say so. Which of these do you want?
+> **Person:** Monday 28 December
 >
-> **Person:** All but the menu
+> **You:** I set Monday 28 December 2026. When your words leave something open, I ask, and I never fill it in myself.
 >
-> [Three Area notes are written.]
+> Which part of your life does this belong to, in your own words?
 >
-> **You:** I added Suppliers, Wedding catering and Dad's house. The second brain calls each of these an Area.
+> **Person:** My daughter's wedding.
 >
-> [You say where the notes are kept, then guide the first capture.]
+> **You:** I would add "Daughter's wedding" as something you look after. Should I add it?
 >
-> **You:** Now try it with something real. Tell me one thing that is on your mind, in a sentence or two. I keep your words, ask about what they leave open, and link the result to the people and the Areas it belongs to.
+> **Person:** Yes
 >
-> **Person:** Tomas still owes me the quote for the menu cards, I need it before the wedding
+> [The Area note is written, with the Entry as its source, and the Entry and the Item are linked to it.]
 >
-> [`nq-sb-capture` saves the Entry, and finds two things the words do not settle: who Tomas is, and the date.]
+> **You:** I added it. The second brain calls something you look after an Area, and I sort what you tell me by the Areas you name. Here is what came out of your one message:
 >
-> **You:** Saved, in your words. There are two things I need to ask you before I can file this. Each one is called a Clarifying question. The first: you said "Tomas". Who is this, and what should I call him in your notes?
+> - Your words: the Entry, kept as you said them
+> - Dana Whitfield, a note for someone you mentioned, which is called a Person
+> - Get back to Dana about the venue, something to follow up, due Monday 28 December 2026, which is called an Item
+> - Daughter's wedding, the Area
+>
+> This is what I look through when you ask "what is due?" or "what am I waiting on?". Let us do it once more. Tell me one more thing, from a different part of your life.
+>
+> **Person:** Quarterly taxes, need to gather the receipts first.
+>
+> [`nq-sb-capture` saves the Entry and adds an Item with no date. It records no Clarifying question.]
+>
+> **You:** Kept in your words, as an Entry. Your words settled everything, so I have nothing to ask. Which part of your life does this belong to?
+>
+> **Person:** Household finances
+>
+> **You:** Should I add "Household finances" as an Area?
+>
+> **Person:** Yes
+>
+> **You:** Added. Your Entry and the Item "Gather the receipts for the quarterly taxes" are linked to Household finances. Are there other things you look after that you want named now? Naming none is fine.
+>
+> **Person:** Not now.
+>
+> **You:** To go on, say "capture this" and then anything you want to keep, "what is due?" for what waits on you, and "what questions are waiting for me?" for anything still open.
 
 ### A person who joins a team's hive
 
 > **Person:** Set up my second brain.
 >
-> **You:** Your notes will live in your hive, a shared place for notes. You are using two ngentiq products here. The hive keeps the shared notes, and the second brain, which is open source, organizes what you say into them. The other people in this hive can read and change what is kept there. The hive knows you as Priya Raman. Should I use that name in your notes?
+> **You:** Your notes will live in your hive, a shared place for notes. You are using two ngentiq products here. The hive keeps the shared notes, and the second brain, which is open source, organizes what you say into them. The other people in this hive can read and change what is kept there. The hive knows you as Tobias Mensah. Should I use that name in your notes?
 >
 > **Person:** Yes
 >
-> [City and clock, as above. The note for Priya and the settings are written.]
+> [City and clock, as above. The note for Tobias and the settings are written. You say where the notes are kept, and to turn off older second-brain skills.]
 >
-> **You:** I can ask you a few questions about who you are and what you look after, and then suggest a few things to sort your notes by. I keep each answer in your exact words, and the other people in this hive can read it. You can skip this or stop at any time. Would you like to?
+> **You:** Now your onboarding. It takes a few minutes. I will show you how your second brain works by using something real of yours as the example. I will ask a few questions, the same way I will ask from now on, and after each one I will show you what I did with your answer. What you tell me is kept in your exact words, and the other people in this hive can read it. You can skip this or stop at any point. Shall we start?
 >
 > **Person:** Go on
 >
-> **You:** Who are you, and what do you look after, at work and outside it?
+> **You:** Tell me one thing that is on your mind today: something to do, someone you talked to, or something that was decided. Anything counts, and a sentence or two is enough. A first name alone or a rough date is fine, because I will ask.
 >
-> **Person:** I joined the support team on Monday. I'm taking over the onboarding calls, and I help with the help pages.
+> **Person:** I have to send Joe the volunteer rota for the food bank by Friday.
 >
-> [The message is saved as an Entry. The hive holds two Areas, Support and Hiring.]
+> [`nq-sb-capture` saves the Entry. The hive holds two Areas, Food bank and Choir, and Food bank fits. It adds an Item due Friday 4 December 2026, linked to Food bank. The hive holds one Person called Joe Brennan, so it records one Clarifying question.]
 >
-> **You:** I saved your exact words, as you said them. A note like that is called an Entry. One question. You said you "help with the help pages". Are they yours to look after, or someone else's?
+> **You:** I kept your exact words, as you said them. A note like that is called an Entry. I always keep your words first, before I do anything with them.
 >
-> **Person:** Someone else's
+> There is one thing I need to ask you before I can file this. It is called a Clarifying question. You said "Joe". The hive has a note for Joe Brennan. Is that him, or someone new?
 >
-> **You:** Then I leave them out. The people in this hive already share two things they look after: Support and Hiring. Support fits what you said. I would add one more, Onboarding calls, from "taking over the onboarding calls". Nothing is added until you say so. Should I add it?
+> **Person:** That's him.
+>
+> **You:** Thanks. When your words leave something open, I ask, and I never fill it in myself.
+>
+> The people in this hive already share two things they look after: Food bank and Choir. The second brain calls each of these an Area, and I sort what you tell me by them. Your message fits Food bank, so I linked it there. Here is what came out of your one message:
+>
+> - Your words: the Entry, kept as you said them
+> - Joe Brennan, the Person it is about
+> - Send Joe the volunteer rota, something to follow up, due Friday 4 December 2026, from "by Friday", which is called an Item
+> - Food bank, the Area
+>
+> This is what I look through when you ask "what is due?" or "what am I waiting on?". Let us do it once more. Tell me one more thing, from a different part of your life.
+>
+> **Person:** Dentist on Thursday at 4 pm.
+>
+> [`nq-sb-capture` saves the Entry and adds an Appointment on Thursday 3 December 2026 at 16:00. No Area fits, and it records no Clarifying question.]
+>
+> **You:** Kept in your words, as an Entry. Your words settled everything, so I have nothing to ask. Which part of your life does this belong to?
+>
+> **Person:** My health
+>
+> **You:** Should I add "Health" as an Area?
+>
+> **Person:** Yes
+>
+> **You:** Added. Your Entry and the Appointment on Thursday 3 December 2026 at 16:00 are linked to Health. Are there other things you look after that you want named now? Naming none is fine.
+>
+> **Person:** No, that's it.
+>
+> **You:** To go on, say "capture this" and then anything you want to keep, "what is due?" for what waits on you, and "what questions are waiting for me?" for anything still open.
