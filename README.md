@@ -6,6 +6,8 @@ The ngentiq second brain turns what you tell your AI assistant into notes, decis
 
 [Choose your client and install the second brain](https://ngentiq.com/products/second-brain#install)
 
+An AI assistant that has no installer for plugins, and is asked to use the second brain, starts with [GUIDE.md](GUIDE.md).
+
 ## Supported clients
 
 | Client | How to get started | What you need |
@@ -15,9 +17,9 @@ The ngentiq second brain turns what you tell your AI assistant into notes, decis
 | Antigravity | [Register the plugin](#install-in-antigravity-codex-or-grok-build) | Git and Node.js |
 | Codex | [Install the skills](#install-in-antigravity-codex-or-grok-build) | Git and Node.js |
 | Grok Build (Cursor) | [Install the Cursor skills](#install-in-antigravity-codex-or-grok-build) | Git and Node.js |
-| Grok Bot | [Connect through MCP](#using-the-ngentiq-hive-as-the-store) | Access to the ngentiq hive |
+| Grok Bot | [Have it save the skills from the helper guide](#use-in-grok-bot) | The ngentiq hive, connected through MCP |
 
-The first five clients run the skills. Grok Bot connects through MCP and has no installer command.
+The first five clients install the skills with the steps below. Grok Bot has no installer command. It reaches your notes in the ngentiq hive through MCP, and gets the skills from this repository: the helper guide, [GUIDE.md](GUIDE.md), tells it to save all seven skills once and to load the one a request needs.
 
 This repository is a Claude plugin marketplace with one plugin, `ngentiq-second-brain`. It is open source under the Apache License 2.0.
 
@@ -42,7 +44,7 @@ Say the words in the second column, or your own words that mean the same.
 
 | Skill | What you say | What it does |
 |---|---|---|
-| `nq-sb-setup` | "Set up my second brain" | Asks which Store and which folder to use, your name, your time zone and your first Areas, and writes the settings. It reads the date and time in your time zone and asks you to confirm they match your clock before it writes anything. Run again, it adds an Area or changes the time zone. |
+| `nq-sb-setup` | "Set up my second brain" | Settles where your notes live, your name and your time zone, and writes the settings. It offers a short interview about what you look after, proposes Areas from your answers and adds the ones you approve. It ends by guiding your first capture. Run again, it adds an Area, offers the interview or changes the time zone. |
 | `nq-sb-capture` | "Capture this" and then the text | Saves your whole message as an Entry, adds the Items, Decisions and Appointments the text supports, and records a Clarifying question for anything the text does not say. Each answer you give is recorded in the Entry, and the result is written there once nothing is open. |
 | `nq-sb-clarify` | "What questions are waiting for me?" | Finishes any Entry a capture left unorganized, then asks the open Clarifying questions one at a time, applies your answers and records each one in its Entry. |
 | `nq-sb-due` | "What is due?" or "What is on my agenda today?" | Shows in the conversation the day's Appointments, what is overdue, what is due today and which Items need a date. When you ask, it closes an Item, sets a date or changes an owner, and cancels or moves an Appointment. |
@@ -128,9 +130,21 @@ Install the seven skills in `.cursor/skills/` for this workspace.
 node ngentiq-second-brain-plugin/install.mjs grok
 ```
 
+## Use in Grok Bot
+
+Grok Bot keeps your notes in the ngentiq hive, so connect your hive to it through MCP first. Whoever runs your hive gives you its address. Then say this in a conversation:
+
+```text
+Read GUIDE.md in the GitHub repository Ngentiq/ngentiq-second-brain-plugin and follow it to set up my second brain.
+```
+
+The guide tells it to save the seven skills with their companion files, to load only the skill a request needs, to compare its saved version with the one in this repository, and to take the time from the hive in your time zone.
+
 ## First use
 
-In a client with the skills installed, say "set up my second brain". This runs `nq-sb-setup`. It asks which Store you want, then your name, your time zone and your first Areas, and ends by offering your first capture. After your time zone it shows you the date and time it reads in that zone and asks whether they match your clock. It writes nothing until you confirm.
+Say "set up my second brain". This runs `nq-sb-setup`. It finds where your notes can live, and asks only when both a folder and a hive are connected. Then it asks your name, or takes it from your sign-in to the hive, and asks which city you are in. It proposes the time zone, shows you the date and time there and asks whether they match your clock. It writes nothing until you confirm.
+
+Next it offers a short interview about who you are and what you look after, which you can skip. It keeps each answer in your exact words, and proposes Areas from them. An Area is added only when you approve it. Setup ends with one first capture: you tell it one thing on your mind, it keeps your words, asks about what they leave open and links the result to the people and the Areas it belongs to.
 
 For a folder Store, setup asks you to open or connect the folder that holds your notes when the conversation has none. If that folder already holds notes, the plugin creates a folder of its own inside it and leaves your other notes unread and untouched. Setup offers the name `Second Brain` for it.
 
@@ -141,7 +155,7 @@ Obsidian is optional. The notes are plain Markdown files, and Obsidian can open 
 A second brain keeps its notes in one Store. To keep them in the ngentiq hive:
 
 1. Add the hive to your AI client as an MCP connector. Whoever runs your hive gives you its address. The plugin and this repository name no hive address. For Claude, follow the [custom connector instructions](https://claude.com/docs/connectors/custom/add-unlisted).
-2. In a client with the skills installed, start a new conversation and say "set up my second brain". When setup asks which Store, choose the ngentiq hive.
+2. Start a new conversation and say "set up my second brain". When a folder is connected too, setup asks where your notes should live. Choose the hive.
 
 The hive knows who you are from your sign-in, and the plugin asks it. Setup saves your settings as a note in the hive under your Member id, so the conversation needs no folder. Every client you sign in from finds the same settings, and you run setup once. The hive must offer its `who_am_i` tool. A hive without it cannot hold a second brain, and a skill says so and stops.
 
@@ -169,6 +183,8 @@ Your model provider processes what you capture under the terms of your plan.
 ## Updating
 
 For Antigravity, Codex and Grok Build, pull the latest changes in the clone. Run your client's installer again in the original workspace with the same scope.
+
+In Grok Bot, ask it to read `GUIDE.md` in this repository again. The guide tells it to compare the version in `plugin.json` with the one it saved, and to save the skills again when they differ.
 
 In Claude Code, auto-update is off by default for a marketplace you add yourself. Update by hand:
 

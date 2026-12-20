@@ -356,8 +356,9 @@ This Store keeps no seal. A seal is a checksum that a shell works out from a fil
 
 `nq-sb-setup` follows its own steps, with these differences on this Store.
 
+- **Two products.** Before any question, tell the person two things in your own words. They are using two ngentiq products: the ngentiq hive, a shared place for notes, keeps the notes, and the open source ngentiq second brain organizes what the person says into them. The other people and agents in the same hive can read the notes and change them.
 - **The folder.** This Store has none. Ask for no folder, settle none and make none. The session needs no folder at all.
-- **An unfinished setup.** The settings note is written last, so an earlier setup that stopped may have left a Person or Area note in the hive. It is found when a name is taken, as below.
+- **An unfinished setup.** The settings note is written after the Person note, so an earlier setup that stopped may have left a Person note in the hive, and one by an earlier version may have left Area notes too. They are found when a name is taken, as below.
 - **The person's own Person note.** First look for one that carries this Member's id: call `find_notes` with `type:person property:member=` and the id, and `property:id`. One row is theirs. Tell the person its name, use it, ask for no name and add no Person note.
 - **The person's own name.** With no such note, and when `who_am_i` gave a `displayName`, tell the person that the hive knows them by that name, and ask whether to use it in their notes or another. Never take it without asking. Check the name they choose with "Find a note by name". When a note holds the name, read it:
   - It is a Person note with another Member's id in `member`. It belongs to that Member. Tell the person so, and ask for a different name. Never use it, whatever the person says.
@@ -367,7 +368,7 @@ This Store keeps no seal. A seal is a checksum that a shell works out from a fil
 - **A run again.** Read the note that the `person` of the settings names. If it has an `id` and no `member`, add `member` with this Member's id, as "Change a thing" says, before the step the person asked for, and tell them their Person note is now tied to their sign-in. Do this on every run again, also when the person asked for one change only. If it carries another Member's id, follow "When the two disagree" in "The settings".
 - **An Area.** When an Area note holds the name, tell the person the Area exists already and use it. Add no second one.
 - **The settings.** Save them as a note with the title that "The settings" gives for this Member, as "Add a thing" says, with `store: hive` and no body. Write no settings file.
-- **A second person in the same hive.** Each Member runs setup once and gets settings of their own. The Areas that exist are shared, so tell the person which exist, as the skill's step for an unfinished setup does, and add only the ones they name that are new.
+- **A second person in the same hive.** Each Member runs setup once and gets settings of their own. The Areas that exist are shared, so show the person which exist before you propose any, and add only the ones they approve that are new.
 
 ## Before a health check
 
