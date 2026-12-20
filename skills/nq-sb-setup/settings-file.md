@@ -28,17 +28,17 @@ The settings have no body. The first line is `---`, and nothing follows the clos
 | Property | Value |
 |---|---|
 | `type` | `settings` |
-| `id` | Made from the clock read of the step that adds the notes, as `rules/read-time.md` says, with the count `-01` |
+| `id` | Made from the clock read of the step that adds the Person note, as `rules/read-time.md` says, with the count `-01` |
 | `created` | The same clock read, in the form of `rules/read-time.md` for a `created` Property. Its offset is the one the clock gave for the person's zone |
 | `product` | `nq-second-brain` |
 | `layout` | `1` |
-| `store` | The Store the person chose: `obsidian` for an Obsidian vault, or `hive` for the ngentiq hive |
+| `store` | The Store that setup settled on: `obsidian` for a folder of Markdown files, or `hive` for the ngentiq hive |
 | `time-zone` | The named zone the person confirmed |
 | `person` | A quoted link to the person's own Person note, by its name alone |
 
 ## Counts for the ids
 
-One clock read serves the notes of a setup. The settings file takes the count `-01`. The person's own Person note takes `-02`, when this run adds it. Each Area note this run adds takes the next count, in the order the person gave the Areas.
+One clock read serves the settings file and the person's own Person note. The settings file takes the count `-01`. The Person note takes `-02`, when this run adds it. The Entries and the Area notes of a setup come later, and each takes its `id` from the clock read of its own step, as `rules/read-time.md` says.
 
 A note that an earlier run wrote keeps the `id` it has.
 
