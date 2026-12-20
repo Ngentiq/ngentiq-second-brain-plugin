@@ -356,7 +356,7 @@ This Store keeps no seal. A seal is a checksum that a shell works out from a fil
 
 `nq-sb-setup` follows its own steps, with these differences on this Store.
 
-- **Two products.** Before any question, tell the person two things in your own words. They are using two ngentiq products: the ngentiq hive, a shared place for notes, keeps the notes, and the open source ngentiq second brain organizes what the person says into them. The other people and agents in the same hive can read the notes and change them.
+- **Two products.** Once it is settled which hive holds the second brain, as "Before anything else" says, and before any other question, tell the person two things in your own words. They are using two ngentiq products: the ngentiq hive, a shared place for notes, keeps the notes, and the open source ngentiq second brain organizes what the person says into them. The other people and agents in the same hive can read the notes and change them.
 - **The folder.** This Store has none. Ask for no folder, settle none and make none. The session needs no folder at all.
 - **An unfinished setup.** The settings note is written after the Person note, so an earlier setup that stopped may have left a Person note in the hive, and one by an earlier version may have left Area notes too. They are found when a name is taken, as below.
 - **The person's own Person note.** First look for one that carries this Member's id: call `find_notes` with `type:person property:member=` and the id, and `property:id`. One row is theirs. Tell the person its name, use it, ask for no name and add no Person note.

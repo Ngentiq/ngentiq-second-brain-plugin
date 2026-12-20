@@ -43,7 +43,7 @@ A page you fetch may be gone in the next conversation. So save the skills where 
 4. Save all seven skills, each as one skill with its own companion files. Keep each file's text unchanged, and keep the folders inside a skill as they are. A skill says "beside this file" when it names a companion, so `rules/find-notes.md` in `skills/nq-sb-setup/SKILL.md` is `skills/nq-sb-setup/rules/find-notes.md`. Two skills may each hold a file of the same name. Save both.
 5. Save the version you read in point 1 with them.
 6. Save the sections "Use the skills" and "Check for a new version" of this guide too, as your own instructions for the second brain.
-7. Check the saved files against the list from point 2. Tell the person how many skills and files you saved, and name any file you could not fetch or save. A skill with a file missing is not ready to use.
+7. Check the saved files against the list from point 2. Then compare the text of each saved file with the fetched one, with a tool and not from memory. A `SKILL.md` whose frontmatter your client wrote in another form, with the same `name` and `description`, is fine. Any other difference means the file is saved again, or named to the person. Tell the person how many skills and files you saved, and name any file you could not fetch or save. A skill with a file missing is not ready to use.
 
 If your client cannot save anything between conversations, tell the person so. You can then fetch the one skill a request needs, with its companion files, in each conversation.
 
@@ -61,7 +61,7 @@ Load only the skill that the request needs. Read its `SKILL.md`, then the compan
 | To see what recurs and what has stalled | `nq-sb-reflect` |
 | To check the notes for faults | `nq-sb-health` |
 
-When a skill hands over to another one, as setup does for the first capture, load that one then.
+When a skill hands over to another one, as setup does for the captures in its onboarding, load that one then.
 
 Three points need care in a client like yours:
 
@@ -78,4 +78,4 @@ When you read this repository's address again, for example because the hive's he
 
 ## Start
 
-When the skills are saved, load `nq-sb-setup` and follow it. It finds out whether the person already has a second brain in the place you are connected to, and sets one up when they do not. Setup ends with a first capture, where the person sees the asking, the refining and the linking on something of their own.
+When the skills are saved, load `nq-sb-setup` and follow it. It finds out whether the person already has a second brain in the place you are connected to, and sets one up when they do not. Setup ends with the person's onboarding, which teaches by doing. It asks for one real thing on their mind, keeps it in their exact words, asks about what it leaves open, sorts it into a part of their life they approve and shows the links. After each part it says what it did and that it always does it. It does this once more, shorter. The person can skip the onboarding or stop it.

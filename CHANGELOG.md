@@ -4,6 +4,14 @@
 
 Each version of the plugin `ngentiq-second-brain` has one section.
 
+## 0.1.3
+
+- Setup onboards you by example in place of the interview and the first capture. It says first that this is your onboarding, asks for one real thing on your mind, keeps it in your exact words, asks about what it leaves open, sorts it into an Area you approve and shows the links. After each part it says what it did and that it always does it. It does this once more, shorter. You can skip it or stop it.
+- Setup no longer asks you to describe yourself or to list what you look after.
+- Run again, setup offers the onboarding in place of the interview.
+- On a hive, setup says that you use two products once it is settled which hive holds your second brain, and before any other question.
+- `GUIDE.md` has the client compare the text of each saved file with the fetched one, and says which difference in a `SKILL.md` frontmatter is fine.
+
 ## 0.1.2
 
 - Setup speaks in plain words and names each of the second brain's terms once, when the thing is created or shown.
