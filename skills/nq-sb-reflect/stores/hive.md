@@ -10,6 +10,8 @@ The hive is a shared knowledge system. The session reaches it through the tools 
 
 **Check the tools.** This Store needs these tools of the hive in the session: `who_am_i`, `save_note`, `read_note`, `list_notes` and `find_notes`. A client shows them under the name the person gave the hive when they connected it, so match the end of each tool's name.
 
+The hive also has the tool `read_notes`, which reads several notes in one call. When the session has it, use it for every step that reads more than one note, as "Read several things" says. This Store works without it: a hive from before that tool has `read_note` alone. `read_note` stays needed either way, for every read of one note.
+
 - If the session has none of them, tell the person to connect the ngentiq hive to this client and to start a new conversation. Then stop. Write no note anywhere else in its place.
 - If two connected services both carry these tools, name each and ask the person which holds their second brain. Use only that one for the rest of the conversation.
 
@@ -228,6 +230,18 @@ For an Entry, also read it back with `read_note` and compare its text with the t
 
 Call `read_note` with the note's name as `title`. The result holds the markdown, the `version`, the links the note makes in `outgoing`, and the links other notes make to it in `incoming`. A result with the code `note-not-found` means no note has that name.
 
+### Read several things
+
+A step that reads more than one note reads them in batches with `read_notes`, and not with one `read_note` call for each note.
+
+1. Give at most 50 notes in one call, counted over `noteIds` and `titles` together. A step with more notes makes several calls.
+2. Give a note's `noteId` in `noteIds` when you hold it. Each row of `list_notes` and `find_notes` gives one. Give the note's name in `titles` only when you hold no `noteId`. A `noteId` is the hive's own id of the note, and it is not the product's `id` Property.
+3. Leave `includeLinks` out, or set it to false, when the step needs only the Properties and the body. Set it to true only when the step needs `outgoing`, `incoming` or `moreIncoming`.
+4. Check `truncated` in every result. The hive stops an answer at 100,000 bytes of notes. While `truncated` is true, call `read_notes` again with `remainingNoteIds` as `noteIds`, `remainingTitles` as `titles` and the same `includeLinks`, until `truncated` is false and both lists are empty.
+5. Each row of `notes` is one note, with its `markdown` and `version` as `read_note` gives them. A row whose `exists` is false is a note that nobody has saved, or that was deleted after you listed it. It has no markdown and does not fail the call. Leave that note out of the step, and go on with the others.
+6. `read_notes` only reads. Every write stays one note at a time with `save_note`, and "Change a thing" still reads the note again with `read_note` before it writes.
+7. If the session has no `read_notes` tool, read each note with `read_note`, one at a time.
+
 ### Change a thing
 
 1. Call `read_note` now, even if you read the note earlier. Someone else may have changed it. Keep its `version`.
@@ -291,8 +305,8 @@ The hive finds notes by type, by title, by link and by the value of a Property. 
 **Find open Items with their dates and owners.** This is the search for what is due.
 
 1. Call `find_notes` with `type:item property:state=open property:id`. Each row is an open Item. Closed Items are not read.
-2. If there are more than about 100 open Items, follow points 2 and 3 of "The slower way" with that count.
-3. Read each open Item with `read_note`, and keep its name, `due`, `owner`, `created` and `id`.
+2. If there are more open Items than the limit in point 2 of "The slower way", follow its point 4 with that count.
+3. Read the open Items in batches, as "Read several things" says, with `includeLinks` false. Keep each one's name, `due`, `owner`, `created` and `id`.
 4. A `due` is readable when it has the form `2026-12-05`: four digits, two, then two. Leave the day count of every other `due` empty.
 5. Get the day count of every readable `due` in one run of the command for several dates in section 4 of `rules/read-time.md`, with today's date. Below zero is overdue, and zero is today. Never count the days yourself.
 
@@ -301,8 +315,8 @@ An open Item with no `due` needs a date. No open Item means every group is empty
 **Find scheduled Appointments by date.** This is the search for what is on, for one day or a range.
 
 1. Call `find_notes` with the first and the last date as bounds on `date`. For the week from 4 December: `type:appointment property:state=scheduled property:date>=2026-12-04 property:date<=2026-12-10 property:id`. For one day, give that date as both bounds. Each row is a scheduled Appointment of the second brain in those dates. Cancelled ones are not read.
-2. If there are more than about 100 rows, follow points 2 and 3 of "The slower way" with that count.
-3. Read each one with `read_note`, and keep its name, `date`, `start`, `end`, `with` and `location`.
+2. If there are more rows than the limit in point 2 of "The slower way", follow its point 4 with that count.
+3. Read them in batches, as "Read several things" says, with `includeLinks` false. Keep each one's name, `date`, `start`, `end`, `with` and `location`.
 
 The hive compares a `date` as text, so only a `date` in the form `2026-12-08` falls inside the bounds. The `property:id` term leaves out an appointment note that someone else wrote. No row means the second brain holds no scheduled Appointment in those dates.
 
@@ -316,7 +330,7 @@ The hive compares a `date` as text, so only a `date` in the form `2026-12-08` fa
 
 **Find ids used twice.** Compare the `id` of every note you read under "Before a health check".
 
-**Find broken links.** Every result of `read_note` lists the note's links in `outgoing`. A row whose `exists` is false is a broken link. Take them from the notes you read under "Before a health check".
+**Find broken links.** A read with links lists the note's links in `outgoing`. That is every result of `read_note`, and each row of `read_notes` when `includeLinks` is true. A row of `outgoing` whose `exists` is false is a broken link. Take them from the notes you read under "Before a health check".
 
 **Find what else the Store holds.** The hive is shared, so it may hold notes that the second brain did not write, such as a journal that another tool keeps. No lookup above finds them.
 
@@ -334,13 +348,14 @@ These notes are never the second brain's. Read them, and never change one, renam
 
 ### The slower way
 
-A lookup that goes this way lists the notes of a type and reads them one at a time with `read_note`. A lookup goes this way when it needs a Property that holds a link or a list, and when the hive is from before the Property lookup.
+A lookup that goes this way lists the notes of a type and reads them in batches, as "Read several things" says. It sets `includeLinks` to true only when the lookup needs the links of a read. A lookup goes this way when it needs a Property that holds a link or a list, and when the hive is from before the Property lookup.
 
 1. List the notes of the type, as "Find things of a type" says, and count them.
-2. Up to about 100 notes, tell the person that the lookup reads each note and takes longer, then go on.
-3. Above that, tell the person how many notes the lookup has to read. Ask whether to go on. If they say no, stop.
-4. Read every note you counted. Never answer from a part of the notes.
-5. Leave out a note that has no `id`. It is not the second brain's.
+2. The limit is about 250 notes when the session has `read_notes`, and about 100 notes when it has `read_note` alone.
+3. Up to the limit, go on. With `read_notes`, say nothing about the time. With `read_note` alone, first tell the person that the lookup reads each note and takes longer.
+4. Above the limit, tell the person how many notes the lookup has to read. Ask whether to go on. If they say no, stop.
+5. Read every note you counted. Never answer from a part of the notes.
+6. Leave out a note that has no `id`. It is not the second brain's.
 
 Keep what you read for the rest of the conversation, so that a second lookup over the same type reads nothing again. "Change a thing" still reads the note again before it writes.
 
@@ -375,8 +390,8 @@ This Store keeps no seal. A seal is a checksum that a shell works out from a fil
 `nq-sb-health` reads every note of the second brain once, and takes its checks from what it read.
 
 1. List the notes of each type in the layout table, as "Find things of a type" says, and add the counts up. Of the type `settings`, take only the settings note of the Member who is signed in. Never read, check or report another Member's settings note.
-2. Follow points 2 and 3 of "The slower way" with that total. If the person says not to go on, report check 1 alone and stop.
-3. Read each note once with `read_note`. Keep its Properties, its `outgoing` rows and whether it has an `id`.
+2. Follow points 2 to 4 of "The slower way" with that total. If the person says not to go on, report check 1 alone and stop.
+3. Read each note once, in batches as "Read several things" says, with `includeLinks` true so that each row holds its `outgoing` rows. Keep each note's Properties, its `outgoing` rows and whether it has an `id`.
 
 Check `member` from what you read, and report each fault with the notes it concerns:
 
