@@ -4,6 +4,13 @@
 
 Each version of the plugin `ngentiq-second-brain` has one section.
 
+## 0.1.4
+
+- On a hive, a step that reads several notes reads them in batches of up to 50 with the hive's tool `read_notes`, in place of one `read_note` call for each note. This covers what is due, your Appointments, the Daily list, the health check and every lookup that reads the notes of a type.
+- Such a read asks for the links of a note only when the step needs them, as the health check does to find broken links.
+- With `read_notes`, a lookup asks before it reads more than about 250 notes, up from about 100, and no longer says that a smaller read takes longer.
+- On a hive from before `read_notes`, the skills read one note at a time as before.
+
 ## 0.1.3
 
 - Setup onboards you by example in place of the interview and the first capture. It says first that this is your onboarding, asks for one real thing on your mind, keeps it in your exact words, asks about what it leaves open, sorts it into an Area you approve and shows the links. After each part it says what it did and that it always does it. It does this once more, shorter. You can skip it or stop it.
